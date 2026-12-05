@@ -21,8 +21,9 @@
     <string name="screen_off_note">A dim clock covers the page. A touch brings the panel straight back, and it comes back by itself when the hours below end.</string>
     <string name="hide_under_clock">Rest the page under the clock</string>
     <string name="hide_under_clock_note">Stops drawing the dashboard while the clock covers it, to use less memory overnight. The page keeps running, so Home Assistant can still open a camera on this panel and the clock still steps aside for it.</string>
-    <string name="blank_clock">Blank screen instead of the clock</string>
-    <string name="blank_clock_note">Covers the page with plain black and no time. A touch still brings the panel back.</string>
+    <string name="screensaver_show">Show</string>
+    <string name="screensaver_clock">Clock</string>
+    <string name="screensaver_blank">Blank</string>
     <string name="only_between">Only between</string>
     <string name="and">and</string>
     <string name="volume">Sound volume</string>

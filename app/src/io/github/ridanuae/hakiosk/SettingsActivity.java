@@ -39,7 +39,6 @@ public class SettingsActivity extends Activity implements Updater.Callback {
     private Switch watchdogSwitch;
     private Switch autoHideSwitch;
     private Switch hideUnderClockSwitch;
-    private Switch blankClockSwitch;
     private TextView[] segments;
     private TextView[] volumeSegments;
     private TextView timeFrom;
@@ -62,7 +61,6 @@ public class SettingsActivity extends Activity implements Updater.Callback {
         watchdogSwitch = (Switch) findViewById(R.id.sw_watchdog);
         autoHideSwitch = (Switch) findViewById(R.id.sw_autohide);
         hideUnderClockSwitch = (Switch) findViewById(R.id.sw_hide_under_clock);
-        blankClockSwitch = (Switch) findViewById(R.id.sw_blank_clock);
         timeFrom = (TextView) findViewById(R.id.time_from);
         timeTo = (TextView) findViewById(R.id.time_to);
         updateStatus = (TextView) findViewById(R.id.update_status);
@@ -88,6 +86,7 @@ public class SettingsActivity extends Activity implements Updater.Callback {
         ((EditText) findViewById(R.id.door_user)).setText(Prefs.doorUser(this));
         ((EditText) findViewById(R.id.door_pass)).setText(Prefs.doorPassword(this));
         showSleepChoice(Prefs.sleepAfterMinutes(this));
+        showScreensaverChoice();
         showVolumeChoice(Prefs.mediaVolume(this));
         showWindow();
         ((TextView) findViewById(R.id.version_value)).setText(versionText());
@@ -103,6 +102,8 @@ public class SettingsActivity extends Activity implements Updater.Callback {
         findViewById(R.id.home_app).setOnClickListener(tap);
         findViewById(R.id.door_save).setOnClickListener(tap);
         timeFrom.setOnClickListener(tap);
+        findViewById(R.id.ss_clock).setOnClickListener(tap);
+        findViewById(R.id.ss_blank).setOnClickListener(tap);
         timeTo.setOnClickListener(tap);
         for (int i = 0; i < segments.length; i++) {
             segments[i].setOnClickListener(tap);
@@ -115,7 +116,6 @@ public class SettingsActivity extends Activity implements Updater.Callback {
         watchdogSwitch.setOnCheckedChangeListener(toggle);
         autoHideSwitch.setOnCheckedChangeListener(toggle);
         hideUnderClockSwitch.setOnCheckedChangeListener(toggle);
-        blankClockSwitch.setOnCheckedChangeListener(toggle);
     }
 
     @Override
@@ -127,7 +127,6 @@ public class SettingsActivity extends Activity implements Updater.Callback {
         watchdogSwitch.setChecked(Prefs.watchdogEnabled(this));
         autoHideSwitch.setChecked(Prefs.autoHideHeader(this));
         hideUnderClockSwitch.setChecked(Prefs.hideUnderClock(this));
-        blankClockSwitch.setChecked(Prefs.blankClock(this));
         binding = false;
         // The audio line in here is a live reading, so it has to be re-taken
         // on every visit, not just the first.
@@ -174,6 +173,11 @@ public class SettingsActivity extends Activity implements Updater.Callback {
             openHomeSettings();
         } else if (id == R.id.door_save) {
             saveAndTestDoorStation();
+        } else if (id == R.id.ss_clock || id == R.id.ss_blank) {
+            // Read by ClockScreen.show() each time the screensaver comes up.
+            Prefs.putString(this, Prefs.KEY_SCREENSAVER, id == R.id.ss_blank
+                    ? Prefs.SCREENSAVER_BLANK : Prefs.SCREENSAVER_CLOCK);
+            showScreensaverChoice();
         } else {
             for (int i = 0; i < segments.length; i++) {
                 if (segments[i].getId() == id) {
@@ -210,9 +214,6 @@ public class SettingsActivity extends Activity implements Updater.Callback {
         } else if (id == R.id.sw_hide_under_clock) {
             // Picked up by ScreenSleeper.applyPrefs() when the panel comes back.
             Prefs.putBoolean(this, Prefs.KEY_HIDE_UNDER_CLOCK, checked);
-        } else if (id == R.id.sw_blank_clock) {
-            // Read by ClockScreen.show() each time the clock comes up.
-            Prefs.putBoolean(this, Prefs.KEY_BLANK_CLOCK, checked);
         }
     }
 
@@ -341,6 +342,12 @@ public class SettingsActivity extends Activity implements Updater.Callback {
             segments[i].setSelected(Prefs.SLEEP_CHOICES[i] == minutes);
         }
         windowRow.setVisibility(minutes == 0 ? View.GONE : View.VISIBLE);
+    }
+
+    private void showScreensaverChoice() {
+        boolean blank = Prefs.SCREENSAVER_BLANK.equals(Prefs.screensaver(this));
+        findViewById(R.id.ss_clock).setSelected(!blank);
+        findViewById(R.id.ss_blank).setSelected(blank);
     }
 
     private void showVolumeChoice(int percent) {
