@@ -1,7 +1,9 @@
 package io.github.ridanuae.hakiosk;
 
 import android.app.Activity;
+import android.content.Context;
 import android.os.Handler;
+import android.text.format.DateFormat;
 import android.view.View;
 import android.view.WindowManager;
 import android.webkit.WebView;
@@ -339,12 +341,16 @@ final class ScreenSleeper {
         return minutes >= windowFrom || minutes < windowTo;
     }
 
-    static String formatTime(int minutesPastMidnight) {
+    /** In the panel's own 12/24-hour setting, so the clock matches the system. */
+    static String formatTime(Context context, int minutesPastMidnight) {
         if (minutesPastMidnight == Prefs.NO_WINDOW) {
             return "--:--";
         }
         int hour = minutesPastMidnight / 60;
         int minute = minutesPastMidnight % 60;
+        if (DateFormat.is24HourFormat(context)) {
+            return hour + ":" + (minute < 10 ? "0" : "") + minute;
+        }
         // Midnight and noon are the 12 o'clock hours, not 0.
         int shown = hour % 12 == 0 ? 12 : hour % 12;
         return shown + ":" + (minute < 10 ? "0" : "") + minute

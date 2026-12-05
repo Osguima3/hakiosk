@@ -84,8 +84,8 @@ final class ClockScreen extends FrameLayout {
     void tick() {
         Calendar now = Calendar.getInstance();
         // The same formatter the settings screen uses, so the panel says
-        // "10:47 PM" in both places.
-        time.setText(ScreenSleeper.formatTime(
+        // the same thing in both places.
+        time.setText(ScreenSleeper.formatTime(getContext(),
                 now.get(Calendar.HOUR_OF_DAY) * 60 + now.get(Calendar.MINUTE)));
         date.setText(dateFormat.format(new Date(now.getTimeInMillis())));
 

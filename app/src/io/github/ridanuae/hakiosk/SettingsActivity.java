@@ -314,7 +314,8 @@ public class SettingsActivity extends Activity implements Updater.Callback {
             current = isFrom ? DEFAULT_FROM : DEFAULT_TO;
         }
         new TimePickerDialog(this, new TimeSet(this, isFrom),
-                current / 60, current % 60, false).show();
+                current / 60, current % 60,
+                android.text.format.DateFormat.is24HourFormat(this)).show();
     }
 
     void onTimePicked(boolean isFrom, int hour, int minute) {
@@ -337,8 +338,8 @@ public class SettingsActivity extends Activity implements Updater.Callback {
     }
 
     private void showWindow() {
-        timeFrom.setText(ScreenSleeper.formatTime(Prefs.sleepFrom(this)));
-        timeTo.setText(ScreenSleeper.formatTime(Prefs.sleepTo(this)));
+        timeFrom.setText(ScreenSleeper.formatTime(this, Prefs.sleepFrom(this)));
+        timeTo.setText(ScreenSleeper.formatTime(this, Prefs.sleepTo(this)));
     }
 
     private String versionText() {
