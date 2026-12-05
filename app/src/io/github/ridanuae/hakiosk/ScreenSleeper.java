@@ -20,7 +20,7 @@ import java.util.Calendar;
  * exact minute. That worked, but a dark screen can only be undone by a touch --
  * the panel stayed off all morning after the window had ended, until somebody
  * walked up to it. So the screen now stays on, dimmed hard, with ClockScreen
- * over the page. Nothing here needs device admin any more.
+ * over the page.
  *
  * The window is a gate, not an alarm: the clock appears when the idle timer
  * expires *and* the clock is inside the window, which means it can appear up to
@@ -142,6 +142,18 @@ final class ScreenSleeper {
         return dialogHeldOff ? 'D' : '-';
     }
 
+    /**
+     * True from the moment Blank switches the screen off until the panel is
+     * back in use. Without it, any screen-on while one of our own screens is
+     * in front (Settings, Android's Activate page) would arm the watchdog and
+     * have it pull that screen away.
+     */
+    private boolean wentDark;
+
+    boolean wentDark() {
+        return wentDark;
+    }
+
     /** True when nobody is looking: the clock is up. See MemoryGuard.check(). */
     boolean idle() {
         return clock.showing();
@@ -155,6 +167,7 @@ final class ScreenSleeper {
 
     /** The idle countdown on its own, without clearing the camera state. */
     private void restartIdle() {
+        wentDark = false;
         wake();
         keepScreenOn(true);
         handler.removeCallbacks(sleepTask);
@@ -206,6 +219,16 @@ final class ScreenSleeper {
             clock.show();
             hidePage();
             setBrightness(DIM);
+            if (Prefs.SCREENSAVER_BLANK.equals(Prefs.screensaver(activity))
+                    && Admin.isActive(activity)) {
+                // Blank with device-admin rights: the screen goes off for real.
+                // Only a touch or a door call lights it again; MainActivity's
+                // ScreenOn receiver brings the panel back after the call.
+                keepScreenOn(false);
+                wentDark = true;
+                Admin.lockNow(activity);
+                return;
+            }
             // The clock is no use if the device's own timeout blacks it out.
             keepScreenOn(true);
         }

@@ -1,7 +1,10 @@
 package io.github.ridanuae.hakiosk;
 
 import android.app.Activity;
+import android.content.BroadcastReceiver;
+import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -71,6 +74,15 @@ public class MainActivity extends Activity implements PanelHeader.Listener {
      */
     private long hiddenAt;
 
+    /**
+     * The Blank screensaver can switch the screen off (ScreenSleeper), and that
+     * stops this activity -- so the watchdog arms then, not when a door call
+     * lights the screen later with the intercom in front. Arm it again when the
+     * screen comes on without us, if we were the ones who switched it off; a
+     * touch brings us back and onStart() cancels.
+     */
+    private final ScreenOn screenOn = new ScreenOn(this);
+
     /** Settings asks for these; the WebView they act on lives here. */
     static void requestReload(boolean clearCache) {
         pendingReload = true;
@@ -88,10 +100,7 @@ public class MainActivity extends Activity implements PanelHeader.Listener {
 
         handler = new Handler();
 
-        // v1.7 stopped turning the screen off, so the rights that did it are
-        // dead weight -- and Android refuses to uninstall the app while they
-        // are held. Hand them back on the way past. No-op once they are gone.
-        Admin.deactivate(this);
+        registerReceiver(screenOn, new IntentFilter(Intent.ACTION_SCREEN_ON));
 
         web = newWebView();
 
@@ -306,6 +315,7 @@ public class MainActivity extends Activity implements PanelHeader.Listener {
     @Override
     protected void onDestroy() {
         super.onDestroy();
+        unregisterReceiver(screenOn);
         if (isFinishing()) {
             Vitals.endRunCleanly(this);
         }
@@ -478,6 +488,25 @@ public class MainActivity extends Activity implements PanelHeader.Listener {
 
         public void run() {
             activity.onHeartbeat();
+        }
+    }
+
+    void onScreenOn() {
+        if (!foreground && sleeper.wentDark()) {
+            PanelWatchdog.arm(this);
+        }
+    }
+
+    private static final class ScreenOn extends BroadcastReceiver {
+        private final MainActivity activity;
+
+        ScreenOn(MainActivity activity) {
+            this.activity = activity;
+        }
+
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            activity.onScreenOn();
         }
     }
 

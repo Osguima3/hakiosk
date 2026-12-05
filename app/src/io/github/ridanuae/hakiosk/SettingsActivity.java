@@ -39,6 +39,7 @@ public class SettingsActivity extends Activity implements Updater.Callback {
     private Switch watchdogSwitch;
     private Switch autoHideSwitch;
     private Switch hideUnderClockSwitch;
+    private Switch screenOffSwitch;
     private TextView[] segments;
     private TextView[] volumeSegments;
     private TextView timeFrom;
@@ -61,6 +62,7 @@ public class SettingsActivity extends Activity implements Updater.Callback {
         watchdogSwitch = (Switch) findViewById(R.id.sw_watchdog);
         autoHideSwitch = (Switch) findViewById(R.id.sw_autohide);
         hideUnderClockSwitch = (Switch) findViewById(R.id.sw_hide_under_clock);
+        screenOffSwitch = (Switch) findViewById(R.id.sw_screen_off);
         timeFrom = (TextView) findViewById(R.id.time_from);
         timeTo = (TextView) findViewById(R.id.time_to);
         updateStatus = (TextView) findViewById(R.id.update_status);
@@ -117,6 +119,7 @@ public class SettingsActivity extends Activity implements Updater.Callback {
         watchdogSwitch.setOnCheckedChangeListener(toggle);
         autoHideSwitch.setOnCheckedChangeListener(toggle);
         hideUnderClockSwitch.setOnCheckedChangeListener(toggle);
+        screenOffSwitch.setOnCheckedChangeListener(toggle);
     }
 
     @Override
@@ -128,6 +131,9 @@ public class SettingsActivity extends Activity implements Updater.Callback {
         watchdogSwitch.setChecked(Prefs.watchdogEnabled(this));
         autoHideSwitch.setChecked(Prefs.autoHideHeader(this));
         hideUnderClockSwitch.setChecked(Prefs.hideUnderClock(this));
+        // Live state, not a pref: also how the answer from Android's Activate
+        // screen lands here when it closes.
+        screenOffSwitch.setChecked(Admin.isActive(this));
         binding = false;
         // The audio line in here is a live reading, so it has to be re-taken
         // on every visit, not just the first.
@@ -215,6 +221,14 @@ public class SettingsActivity extends Activity implements Updater.Callback {
         } else if (id == R.id.sw_hide_under_clock) {
             // Picked up by ScreenSleeper.applyPrefs() when the panel comes back.
             Prefs.putBoolean(this, Prefs.KEY_HIDE_UNDER_CLOCK, checked);
+        } else if (id == R.id.sw_screen_off) {
+            if (checked) {
+                // Another of our deliberate jumps off this screen -- see onStop().
+                PanelWatchdog.suppressNext();
+                startActivity(Admin.activateIntent(this));
+            } else {
+                Admin.deactivate(this);
+            }
         }
     }
 

@@ -24,6 +24,8 @@
     <string name="screensaver_show">Show</string>
     <string name="screensaver_clock">Clock</string>
     <string name="screensaver_blank">Blank</string>
+    <string name="screen_off">Turn the screen off when blank</string>
+    <string name="screen_off_blank_note">Blank switches the screen off instead of covering it. A touch or a door call turns it back on; the end of the hours above does not. Android asks you to allow it, and the app cannot be uninstalled while this is on.</string>
     <string name="only_between">Only between</string>
     <string name="and">and</string>
     <string name="volume">Sound volume</string>
