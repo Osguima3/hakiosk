@@ -17,10 +17,10 @@
     <string name="come_back_note">When the intercom takes the screen, come back here 4 minutes later. The wait is deliberate: this panel cannot tell when a call ends, so returning sooner risks covering one.</string>
     <string name="auto_hide">Keep this bottom bar hidden</string>
     <string name="auto_hide_note">Starts hidden. Tap the small line in the bottom-right corner to raise it; it hides again after 8 seconds.</string>
-    <string name="screen_off_after">Show the clock after</string>
-    <string name="screen_off_note">A dim clock covers the page. A touch brings the panel straight back, and it comes back by itself when the hours below end.</string>
-    <string name="hide_under_clock">Rest the page under the clock</string>
-    <string name="hide_under_clock_note">Stops drawing the dashboard while the clock covers it, to use less memory overnight. The page keeps running, so Home Assistant can still open a camera on this panel and the clock still steps aside for it.</string>
+    <string name="screen_off_after">Start the screensaver after</string>
+    <string name="screen_off_note">A dimmed screensaver covers the page. A touch brings the panel straight back, and it comes back by itself when the hours below end.</string>
+    <string name="hide_under_clock">Rest the page under the screensaver</string>
+    <string name="hide_under_clock_note">Stops drawing the dashboard while the screensaver covers it, to use less memory overnight. The page keeps running, so Home Assistant can still open a camera on this panel and the screensaver still steps aside for it.</string>
     <string name="screensaver_show">Show</string>
     <string name="screensaver_clock">Clock</string>
     <string name="screensaver_blank">Blank</string>
