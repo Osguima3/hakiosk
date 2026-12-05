@@ -212,12 +212,6 @@ public class SettingsActivity extends Activity implements Updater.Callback {
     /**
      * Android's own home-app picker, and the way back off this panel.
      *
-     * The escape hatch for making HAKiosk the home app: once it is, the Home
-     * button no longer reaches the vendor launcher, and on a device with no ADB
-     * and no web port that would otherwise be one-way. This ships a version
-     * ahead of the manifest change on purpose -- the way out has to be on the
-     * wall, and proved, before the thing it undoes.
-     *
      * ACTION_HOME_SETTINGS is API 21 against a minSdk of 19, which is safe
      * because it is a compile-time String constant; on anything older it simply
      * resolves to nothing and says so rather than throwing.

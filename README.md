@@ -39,9 +39,6 @@ anything from Android 4.4 up, but only that one model has been used in anger.
 
 - It is **not** a replacement for the intercom. Calls, unlocking and the answer
   screen all stay with the vendor app.
-- **Do not make it the home app.** On these stations that breaks the intercom's
-  answer screen when a call comes in. There is a button for it in Settings and an
-  escape hatch next to it, but the honest advice is: don't.
 - No rooting, no firmware modification, nothing clever. It is an ordinary APK.
 
 ---

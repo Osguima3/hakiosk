@@ -40,7 +40,7 @@
     <string name="version">Version</string>
     <string name="check_updates">Check for updates</string>
     <string name="home_app">Choose the home app</string>
-    <string name="home_app_note">Opens Android\'s own list of home apps. Use this to go back to the vendor launcher, or to make this panel the home app.</string>
+    <string name="home_app_note">Opens Android\'s own list of home apps. The intercom app must stay the home app or door calls will not show; use this to give it back if anything else took it.</string>
     <string name="home_app_missing">This Android has no home-app screen. Use the device\'s own Settings › Apps.</string>
 
     <string name="section_info">INFO</string>
