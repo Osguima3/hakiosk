@@ -39,6 +39,7 @@ final class Prefs {
      * clock ever comes back to a stale or blank dashboard.
      */
     static final String KEY_HIDE_UNDER_CLOCK = "hide_under_clock";
+    static final String KEY_BLANK_CLOCK = "blank_clock";
     static final String KEY_SLEEP_AFTER = "sleep_after_min";
     static final String KEY_SLEEP_FROM = "sleep_from";
     static final String KEY_SLEEP_TO = "sleep_to";
@@ -251,6 +252,10 @@ final class Prefs {
 
     static boolean hideUnderClock(Context context) {
         return of(context).getBoolean(KEY_HIDE_UNDER_CLOCK, true);
+    }
+
+    static boolean blankClock(Context context) {
+        return of(context).getBoolean(KEY_BLANK_CLOCK, false);
     }
 
     static int sleepAfterMinutes(Context context) {

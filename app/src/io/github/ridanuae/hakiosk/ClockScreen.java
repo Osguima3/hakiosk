@@ -97,6 +97,7 @@ final class ClockScreen extends FrameLayout {
     }
 
     void show() {
+        column.setVisibility(Prefs.blankClock(getContext()) ? INVISIBLE : VISIBLE);
         tick();
         setVisibility(VISIBLE);
         bringToFront();

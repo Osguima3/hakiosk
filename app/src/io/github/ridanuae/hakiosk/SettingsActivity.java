@@ -39,6 +39,7 @@ public class SettingsActivity extends Activity implements Updater.Callback {
     private Switch watchdogSwitch;
     private Switch autoHideSwitch;
     private Switch hideUnderClockSwitch;
+    private Switch blankClockSwitch;
     private TextView[] segments;
     private TextView[] volumeSegments;
     private TextView timeFrom;
@@ -61,6 +62,7 @@ public class SettingsActivity extends Activity implements Updater.Callback {
         watchdogSwitch = (Switch) findViewById(R.id.sw_watchdog);
         autoHideSwitch = (Switch) findViewById(R.id.sw_autohide);
         hideUnderClockSwitch = (Switch) findViewById(R.id.sw_hide_under_clock);
+        blankClockSwitch = (Switch) findViewById(R.id.sw_blank_clock);
         timeFrom = (TextView) findViewById(R.id.time_from);
         timeTo = (TextView) findViewById(R.id.time_to);
         updateStatus = (TextView) findViewById(R.id.update_status);
@@ -113,6 +115,7 @@ public class SettingsActivity extends Activity implements Updater.Callback {
         watchdogSwitch.setOnCheckedChangeListener(toggle);
         autoHideSwitch.setOnCheckedChangeListener(toggle);
         hideUnderClockSwitch.setOnCheckedChangeListener(toggle);
+        blankClockSwitch.setOnCheckedChangeListener(toggle);
     }
 
     @Override
@@ -124,6 +127,7 @@ public class SettingsActivity extends Activity implements Updater.Callback {
         watchdogSwitch.setChecked(Prefs.watchdogEnabled(this));
         autoHideSwitch.setChecked(Prefs.autoHideHeader(this));
         hideUnderClockSwitch.setChecked(Prefs.hideUnderClock(this));
+        blankClockSwitch.setChecked(Prefs.blankClock(this));
         binding = false;
         // The audio line in here is a live reading, so it has to be re-taken
         // on every visit, not just the first.
@@ -206,6 +210,9 @@ public class SettingsActivity extends Activity implements Updater.Callback {
         } else if (id == R.id.sw_hide_under_clock) {
             // Picked up by ScreenSleeper.applyPrefs() when the panel comes back.
             Prefs.putBoolean(this, Prefs.KEY_HIDE_UNDER_CLOCK, checked);
+        } else if (id == R.id.sw_blank_clock) {
+            // Read by ClockScreen.show() each time the clock comes up.
+            Prefs.putBoolean(this, Prefs.KEY_BLANK_CLOCK, checked);
         }
     }
 
