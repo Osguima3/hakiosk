@@ -40,6 +40,7 @@ final class Prefs {
      */
     static final String KEY_HIDE_UNDER_CLOCK = "hide_under_clock";
     static final String KEY_SLEEP_AFTER = "sleep_after_min";
+    static final String KEY_SLEEP_AFTER_SEC = "sleep_after_sec";
     static final String KEY_SLEEP_FROM = "sleep_from";
     static final String KEY_SLEEP_TO = "sleep_to";
     static final String KEY_VOLUME = "media_volume";
@@ -191,8 +192,8 @@ final class Prefs {
     static final String KEY_DOOR_USER = "door_user";
     static final String KEY_DOOR_PASS = "door_pass";
 
-    /** Idle delays offered in Settings, in minutes. 0 means never sleep. */
-    static final int[] SLEEP_CHOICES = { 0, 1, 2, 5, 10, 30 };
+    /** Idle delays offered in Settings, in seconds. 0 means never sleep. */
+    static final int[] SLEEP_CHOICES = { 0, 15, 60, 120, 300, 600, 1800 };
 
     /** Minutes past midnight, or -1 for "no window, any time of day". */
     static final int NO_WINDOW = -1;
@@ -253,8 +254,13 @@ final class Prefs {
         return of(context).getBoolean(KEY_HIDE_UNDER_CLOCK, true);
     }
 
-    static int sleepAfterMinutes(Context context) {
-        return of(context).getInt(KEY_SLEEP_AFTER, 0);
+    /** Falls back to the minutes that earlier versions stored. */
+    static int sleepAfterSeconds(Context context) {
+        SharedPreferences prefs = of(context);
+        if (prefs.contains(KEY_SLEEP_AFTER_SEC)) {
+            return prefs.getInt(KEY_SLEEP_AFTER_SEC, 0);
+        }
+        return prefs.getInt(KEY_SLEEP_AFTER, 0) * 60;
     }
 
     static int sleepFrom(Context context) {

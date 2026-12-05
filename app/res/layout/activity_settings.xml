@@ -321,6 +321,20 @@
                         android:textSize="@dimen/text_small" />
 
                     <TextView
+                        android:id="@+id/seg_15s"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/segment_item"
+                        android:clickable="true"
+                        android:gravity="center"
+                        android:paddingTop="7dp"
+                        android:paddingBottom="7dp"
+                        android:text="@string/sec_15"
+                        android:textColor="@color/label"
+                        android:textSize="@dimen/text_small" />
+
+                    <TextView
                         android:id="@+id/seg_1"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
