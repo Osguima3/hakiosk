@@ -48,6 +48,7 @@ final class ScreenSleeper {
      */
     private static final float DIM = 0.06f;
 
+    private static final long SECOND_MS = 1000L;
     private static final long MINUTE_MS = 60000L;
 
     /**
@@ -70,7 +71,7 @@ final class ScreenSleeper {
     private final SleepAnswer sleepAnswer = new SleepAnswer(this);
     private final WatchAnswer watchAnswer = new WatchAnswer(this);
 
-    private int afterMinutes;
+    private int afterSeconds;
     private int windowFrom;
     private int windowTo;
 
@@ -112,7 +113,7 @@ final class ScreenSleeper {
 
     /** Re-read settings, so a change on the settings screen lands immediately. */
     void applyPrefs() {
-        afterMinutes = Prefs.sleepAfterMinutes(activity);
+        afterSeconds = Prefs.sleepAfterSeconds(activity);
         windowFrom = Prefs.sleepFrom(activity);
         windowTo = Prefs.sleepTo(activity);
         hideUnderClock = Prefs.hideUnderClock(activity);
@@ -155,8 +156,8 @@ final class ScreenSleeper {
         wake();
         keepScreenOn(true);
         handler.removeCallbacks(sleepTask);
-        if (afterMinutes > 0) {
-            handler.postDelayed(sleepTask, afterMinutes * MINUTE_MS);
+        if (afterSeconds > 0) {
+            handler.postDelayed(sleepTask, afterSeconds * SECOND_MS);
         }
     }
 
@@ -169,7 +170,7 @@ final class ScreenSleeper {
     void sleepNow() {
         if (!insideWindow()) {
             // Outside the hours the user picked, so just look again later.
-            handler.postDelayed(sleepTask, afterMinutes * MINUTE_MS);
+            handler.postDelayed(sleepTask, afterSeconds * SECOND_MS);
             return;
         }
         probe.ask(sleepAnswer);

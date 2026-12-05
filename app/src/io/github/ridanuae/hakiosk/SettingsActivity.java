@@ -67,6 +67,7 @@ public class SettingsActivity extends Activity implements Updater.Callback {
         windowRow = findViewById(R.id.window_row);
         segments = new TextView[] {
                 (TextView) findViewById(R.id.seg_0),
+                (TextView) findViewById(R.id.seg_15s),
                 (TextView) findViewById(R.id.seg_1),
                 (TextView) findViewById(R.id.seg_2),
                 (TextView) findViewById(R.id.seg_3),
@@ -85,7 +86,7 @@ public class SettingsActivity extends Activity implements Updater.Callback {
         ((EditText) findViewById(R.id.door_host)).setText(Prefs.doorHost(this));
         ((EditText) findViewById(R.id.door_user)).setText(Prefs.doorUser(this));
         ((EditText) findViewById(R.id.door_pass)).setText(Prefs.doorPassword(this));
-        showSleepChoice(Prefs.sleepAfterMinutes(this));
+        showSleepChoice(Prefs.sleepAfterSeconds(this));
         showVolumeChoice(Prefs.mediaVolume(this));
         showWindow();
         ((TextView) findViewById(R.id.version_value)).setText(versionText());
@@ -173,7 +174,7 @@ public class SettingsActivity extends Activity implements Updater.Callback {
         } else {
             for (int i = 0; i < segments.length; i++) {
                 if (segments[i].getId() == id) {
-                    Prefs.putInt(this, Prefs.KEY_SLEEP_AFTER, Prefs.SLEEP_CHOICES[i]);
+                    Prefs.putInt(this, Prefs.KEY_SLEEP_AFTER_SEC, Prefs.SLEEP_CHOICES[i]);
                     showSleepChoice(Prefs.SLEEP_CHOICES[i]);
                     return;
                 }
@@ -329,11 +330,11 @@ public class SettingsActivity extends Activity implements Updater.Callback {
         showWindow();
     }
 
-    private void showSleepChoice(int minutes) {
+    private void showSleepChoice(int seconds) {
         for (int i = 0; i < segments.length; i++) {
-            segments[i].setSelected(Prefs.SLEEP_CHOICES[i] == minutes);
+            segments[i].setSelected(Prefs.SLEEP_CHOICES[i] == seconds);
         }
-        windowRow.setVisibility(minutes == 0 ? View.GONE : View.VISIBLE);
+        windowRow.setVisibility(seconds == 0 ? View.GONE : View.VISIBLE);
     }
 
     private void showVolumeChoice(int percent) {
