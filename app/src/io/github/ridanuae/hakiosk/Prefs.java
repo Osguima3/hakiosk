@@ -39,7 +39,9 @@ final class Prefs {
      * clock ever comes back to a stale or blank dashboard.
      */
     static final String KEY_HIDE_UNDER_CLOCK = "hide_under_clock";
-    static final String KEY_BLANK_CLOCK = "blank_clock";
+    static final String KEY_SCREENSAVER = "screensaver";
+    static final String SCREENSAVER_CLOCK = "clock";
+    static final String SCREENSAVER_BLANK = "blank";
     static final String KEY_SLEEP_AFTER = "sleep_after_min";
     static final String KEY_SLEEP_AFTER_SEC = "sleep_after_sec";
     static final String KEY_SLEEP_FROM = "sleep_from";
@@ -255,8 +257,8 @@ final class Prefs {
         return of(context).getBoolean(KEY_HIDE_UNDER_CLOCK, true);
     }
 
-    static boolean blankClock(Context context) {
-        return of(context).getBoolean(KEY_BLANK_CLOCK, false);
+    static String screensaver(Context context) {
+        return stored(context, KEY_SCREENSAVER, SCREENSAVER_CLOCK);
     }
 
     /** Falls back to the minutes that earlier versions stored. */
