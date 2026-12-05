@@ -9,9 +9,7 @@ import android.content.Intent;
  * Device-administrator rights, used for one thing only: turning the screen off
  * at the exact minute we asked for, with DevicePolicyManager.lockNow().
  *
- * Strictly opt-in from Settings. Without it the panel simply drops
- * FLAG_KEEP_SCREEN_ON and lets the device's own screen timeout do the work,
- * which is the behaviour the vendor app has and needs no permission at all.
+ * Strictly opt-in from Settings, and only used by the Blank screensaver.
  *
  * The cost, and the reason the settings row says so out loud: while this is
  * active Android refuses to uninstall the app until it is turned off again.
