@@ -32,10 +32,7 @@
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
             <!--
-              HOME alongside LAUNCHER so the panel can be chosen as the device's
-              home app in Settings > Choose the home app.
-
-              DO NOT actually select HAKiosk as the home app. Tried on a live
+              Not registered as HOME: HAKiosk must not be the home app. Tried on a live
               panel and it broke the doorbell: the bell rang and the intercom's
               answer screen never appeared, so the door could not be answered at
               all. Being the home app is what exempts indoordevice from Android
@@ -43,16 +40,12 @@
               the call screen it raises from its own service. Reverted to
               indoordevice the same evening.
 
-              The category is left registered only so that Settings > Choose the
-              home app can still be reached and reasoned about, and because
-              removing it would not undo anything. The door call is handled by
-              PanelWatchdog's plain timer instead; see RETURN_AFTER_MS.
+              The door call is handled by PanelWatchdog's plain timer instead;
+              see RETURN_AFTER_MS.
             -->
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
-                <category android:name="android.intent.category.HOME" />
-                <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
 
